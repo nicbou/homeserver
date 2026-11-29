@@ -1,8 +1,8 @@
-FROM ubuntu:26.10
+FROM ubuntu:26.04
 
 # mediainfo: To check if videos are streamable
 COPY requirements.txt /requirements.txt
-RUN apt-get update && apt-get -y upgrade && apt-get install -y \
+RUN apt-get update && apt-get install -y \
     cron \
     ffmpeg \
     python3 \
