@@ -24,7 +24,6 @@ def json_format(input):
 defaults = [
     "https://www.google.com/search?q={query}",
     "https://kagi.com/search?q={query}",
-    "https://www.ecosia.org/search?q={query}",
 ]
 
 search_engines = {
