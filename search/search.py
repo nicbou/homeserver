@@ -6,7 +6,6 @@ from urllib.parse import parse_qs, urlparse, quote_plus, unquote
 import csv
 import json
 import logging
-import random
 import re
 
 
@@ -21,10 +20,7 @@ def json_format(input):
         return f"Invalid JSON: {e.msg}"
 
 
-defaults = [
-    "https://www.google.com/search?q={query}",
-    "https://kagi.com/search?q={query}",
-]
+default = "https://www.google.com/search?q={query}"
 
 search_engines = {
     "*": "https://www.google.com/search?btnI=I'm+Feeling+Lucky&q={query}",
@@ -85,7 +81,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
         querystring = parse_qs(urlparse(self.path).query)
         query = querystring.get("q", [""])[0]
         is_private = querystring.get("private", [""])[0] == "1"  # Legacy mode that disabled logging in Incognito mode
-        url = random.choice(defaults).format(query=quote_plus(query))
+        url = default.format(query=quote_plus(query))
 
         if not query:
             self.return_text("""
